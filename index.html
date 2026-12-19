@@ -43,8 +43,9 @@ header nav a{color:var(--muted);text-decoration:none}
 header nav a:hover{color:var(--ink)}
 
 .hero{position:relative;border-radius:6px;overflow:hidden}
-.hero img{width:100%;aspect-ratio:16/8;object-fit:cover}
-.now-box{position:absolute;left:16px;bottom:16px;right:16px;max-width:420px;background:rgba(255,255,255,.95);border-radius:6px;padding:14px 18px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* 写真の左下にロゴがあるので、枠は重ねずに写真の下へ置く */
+.now-box{background:var(--card);padding:14px 18px;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
 .now-box .status{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
 .now-box .status .dot{width:12px;height:12px;border-radius:50%;background:var(--blue);flex:none}
 .now-box.closed .status .dot{background:var(--red)}
@@ -117,7 +118,7 @@ ul.menu .note{display:block;font-size:12px;color:var(--muted)}
 
 .photo-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 .photo-set img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.photo-entrance{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:20px}
+.photo-access{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:20px}
 
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;padding:10px 18px;font-size:14px;margin-top:12px}
 .btn:hover{background:var(--blue)}
@@ -136,9 +137,8 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
   .photo-set{grid-template-columns:1fr 1fr}
   .photo-set img:first-child{grid-column:1/-1}
   .greet img{max-width:260px}
-  .hero img{aspect-ratio:4/3}
+  .hero img{aspect-ratio:4/3;object-position:left center}
   .tel-big{font-size:36px}
-  .now-box{position:static;max-width:none;border-radius:0;box-shadow:none;border:1px solid var(--line);border-top:0}
   table.cal td span{height:42px;font-size:15px}
   table.cal td{padding:2px}
   .logo .en{font-size:22px} .logo .ja{font-size:24px}
@@ -160,7 +160,7 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
   </header>
 
   <div class="hero" id="top">
-    <img src="img/exterior.jpg" alt="Hair's Room 大友の外観。レンガ調の建物とサインポール">
+    <img src="img/entrance.jpg" alt="店の入口。窓ガラスに「Hair's Room 大友」の文字、右側にサインポール">
     <div class="now-box" id="today" aria-live="polite">
       <div class="status"><span class="dot"></span><span id="today-status"></span></div>
       <div class="hours" id="today-hours"></div>
@@ -261,7 +261,7 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
   <section id="access">
     <h2>アクセス</h2>
     <p class="sub">Access</p>
-    <img class="photo-entrance" src="img/entrance.jpg" alt="店の入口。窓ガラスに「Hair's Room 大友」の文字、右側にサインポール" loading="lazy">
+    <img class="photo-access" src="img/exterior.jpg" alt="Hair's Room 大友の外観。レンガ調の建物とサインポール" loading="lazy">
     <div class="panel">
       <dl class="rows">
         <dt>店名</dt><dd>Hair's Room 大友（ヘアーズルーム大友）</dd>
