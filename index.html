@@ -99,7 +99,7 @@ ul.menu .price{font-variant-numeric:tabular-nums;font-weight:700}
 ul.menu .note{display:block;font-size:12px;color:var(--muted)}
 
 /* カットスタイル */
-.style-photo{margin:0;max-width:440px}
+.style-photo{margin:0;max-width:240px}
 .style-photo img{width:100%;border-radius:6px}
 
 /* ごあいさつ */
@@ -110,6 +110,9 @@ ul.menu .note{display:block;font-size:12px;color:var(--muted)}
 
 .photo-wide{border-radius:6px;overflow:hidden;margin-top:24px}
 .photo-wide img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.photo-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;padding:10px 18px;font-size:14px;margin-top:12px}
 .btn:hover{background:var(--blue)}
@@ -142,8 +145,8 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
     <nav>
       <a href="#calendar">営業日カレンダー</a>
       <a href="#info">営業案内・料金</a>
-      <a href="#style">カットスタイル</a>
       <a href="#greeting">ごあいさつ</a>
+      <a href="#style">カットスタイル</a>
       <a href="#access">アクセス</a>
     </nav>
   </header>
@@ -211,12 +214,6 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
     </div>
   </section>
 
-  <section id="style">
-    <h2>カットスタイル</h2>
-    <p class="sub">Style</p>
-    <figure class="style-photo"><img src="img/cut-style.jpg" alt="カットモデルの後ろ姿。襟足を短く刈り上げ、トップに丸みを残した髪型"></figure>
-  </section>
-
   <section id="greeting">
     <h2>ごあいさつ</h2>
     <p class="sub">Greeting</p>
@@ -226,11 +223,22 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
         <p>いつもご来店いただき、ありがとうございます。</p>
         <p>Hair's Room 大友は、平沼ノ内で地域の皆さまに通っていただいている理容室です。<br>
         いつもの髪型をきちんと、さっぱりと。お一人おひとりの好みを覚えて、毎回同じ仕上がりをお約束します。</p>
+        <p>店主は都内の理容室で修業を積み、いわきで開業して26年。とくにツーブロックにはこだわりがあり、長年磨いてきた確かな技術で仕上げます。</p>
         <p>待ち時間には漫画や雑誌もたくさんご用意しています。ご予約のうえ、どうぞ気軽にお越しください。</p>
         <p class="sign">店主　大友</p>
       </div>
     </div>
     <div class="photo-wide"><img src="img/interior.jpg" alt="店内。鏡とシャンプー台、緑色の理容椅子"></div>
+    <div class="photo-pair">
+      <img src="img/entrance.jpg" alt="店の入口。ガラスの「大友」の文字とサインポール" loading="lazy">
+      <img src="img/manga.jpg" alt="漫画が並ぶ店内の本棚" loading="lazy">
+    </div>
+  </section>
+
+  <section id="style">
+    <h2>カットスタイル</h2>
+    <p class="sub">Style</p>
+    <figure class="style-photo"><img src="img/cut-style.jpg" alt="カットモデルの後ろ姿。襟足を短く刈り上げ、トップに丸みを残した髪型"></figure>
   </section>
 
   <section id="access">
