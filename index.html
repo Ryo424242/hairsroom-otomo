@@ -99,6 +99,10 @@ ul.menu .price{font-variant-numeric:tabular-nums;font-weight:700}
 ul.menu .note{display:block;font-size:12px;color:var(--muted)}
 
 /* カットスタイル */
+.style{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center}
+.style p{margin:0 0 1em;max-width:34em}
+.style .lead{font-family:var(--display-ja);font-size:20px;font-weight:700;line-height:1.6}
+.style .small{font-size:14px;color:var(--muted);margin:0}
 .style-photo{margin:0;max-width:240px}
 .style-photo img{width:100%;border-radius:6px}
 
@@ -111,8 +115,9 @@ ul.menu .note{display:block;font-size:12px;color:var(--muted)}
 .photo-wide{border-radius:6px;overflow:hidden;margin-top:24px}
 .photo-wide img{width:100%;aspect-ratio:3/2;object-fit:cover}
 
-.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.photo-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.photo-set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.photo-set img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.photo-entrance{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:20px}
 
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:4px;padding:10px 18px;font-size:14px;margin-top:12px}
 .btn:hover{background:var(--blue)}
@@ -126,7 +131,10 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
   h2{font-size:22px}
   .now-box .status{font-size:19px}
   .cal-box,.panel{padding:16px}
-  .info,.greet{grid-template-columns:1fr}
+  .info,.greet,.style{grid-template-columns:1fr}
+  .style{gap:20px}
+  .photo-set{grid-template-columns:1fr 1fr}
+  .photo-set img:first-child{grid-column:1/-1}
   .greet img{max-width:260px}
   .hero img{aspect-ratio:4/3}
   .tel-big{font-size:36px}
@@ -223,27 +231,37 @@ footer{margin-top:64px;padding:24px 0 32px;font-size:13px;color:var(--muted);tex
         <p>いつもご来店いただき、ありがとうございます。</p>
         <p>Hair's Room 大友は、平沼ノ内で地域の皆さまに通っていただいている理容室です。<br>
         いつもの髪型をきちんと、さっぱりと。お一人おひとりの好みを覚えて、毎回同じ仕上がりをお約束します。</p>
-        <p>店主は都内の理容室で修業を積み、いわきで開業して26年。とくにツーブロックにはこだわりがあり、長年磨いてきた確かな技術で仕上げます。</p>
+        <p>私は都内の理容室で修業を積み、いわきで開業して26年になります。とくにツーブロックにはこだわりがあり、長年磨いてきた技術で一人ひとり丁寧に仕上げています。</p>
         <p>待ち時間には漫画や雑誌もたくさんご用意しています。ご予約のうえ、どうぞ気軽にお越しください。</p>
         <p class="sign">店主　大友</p>
       </div>
     </div>
     <div class="photo-wide"><img src="img/interior.jpg" alt="店内。鏡とシャンプー台、緑色の理容椅子"></div>
-    <div class="photo-pair">
-      <img src="img/entrance.jpg" alt="店の入口。ガラスの「大友」の文字とサインポール" loading="lazy">
-      <img src="img/manga.jpg" alt="漫画が並ぶ店内の本棚" loading="lazy">
+    <div class="photo-set">
+      <img src="img/sofa.jpg" alt="待合スペースのソファ" loading="lazy">
+      <img src="img/manga-shelf.jpg" alt="漫画がそろった待合スペースの本棚" loading="lazy">
+      <img src="img/manga.jpg" alt="窓際の漫画の本棚" loading="lazy">
     </div>
   </section>
 
   <section id="style">
     <h2>カットスタイル</h2>
     <p class="sub">Style</p>
-    <figure class="style-photo"><img src="img/cut-style.jpg" alt="カットモデルの後ろ姿。襟足を短く刈り上げ、トップに丸みを残した髪型"></figure>
+    <div class="style">
+      <figure class="style-photo"><img src="img/cut-style.jpg" alt="カットモデルの後ろ姿。襟足を短く刈り上げ、トップに丸みを残した髪型"></figure>
+      <div>
+        <p class="lead">後頭部の丸みを、美しい曲線で。</p>
+        <p>トップから後頭部にかけての自然な丸みと、すっきりと刈り上げた襟足。その境目がなめらかにつながるように、丁寧に形を整えました。</p>
+        <p>後ろ姿のきれいなシルエットは、カットの技術がいちばん表れるところです。</p>
+        <p class="small">※写真では見えませんが、内側にはツーブロックを入れています。</p>
+      </div>
+    </div>
   </section>
 
   <section id="access">
     <h2>アクセス</h2>
     <p class="sub">Access</p>
+    <img class="photo-entrance" src="img/entrance.jpg" alt="店の入口。窓ガラスに「Hair's Room 大友」の文字、右側にサインポール" loading="lazy">
     <div class="panel">
       <dl class="rows">
         <dt>店名</dt><dd>Hair's Room 大友（ヘアーズルーム大友）</dd>
@@ -280,7 +298,8 @@ const EXTRA_CLOSED = {
 // 定休日だけど臨時で営業する日
 const EXTRA_OPEN = ["2026-12-28"]; // 年末につき営業
 // 営業時間（全日共通）
-const HOURS = "8:30〜19:00";
+const OPEN_TIME = "8:30";
+const CLOSE_TIME = "19:00";
 /* ============================================ */
 
 const pad = n => String(n).padStart(2, "0");
@@ -297,27 +316,43 @@ function closedReason(d) {
   return null;
 }
 
-const now = new Date();
+// 見る人の端末の設定によらず、日本時間で判定する
+const nowInJapan = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+const now = nowInJapan();
 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const WD = ["日", "月", "火", "水", "木", "金", "土"];
 
-// 今日の営業状況
-(function () {
-  const r = closedReason(today);
-  const box = document.getElementById("today");
-  if (r) {
-    box.classList.add("closed");
-    document.getElementById("today-status").textContent = `本日はお休みです（${r}）`;
-    // 次の営業日
-    const n = new Date(today);
-    for (let i = 0; i < 31; i++) { n.setDate(n.getDate() + 1); if (!closedReason(n)) break; }
-    document.getElementById("today-hours").textContent =
-      `次の営業日は ${n.getMonth() + 1}月${n.getDate()}日（${WD[n.getDay()]}）です`;
-  } else {
-    document.getElementById("today-status").textContent = "本日は営業しています";
-    document.getElementById("today-hours").textContent = `営業時間 ${HOURS}（完全予約制）`;
+// 今の営業状況（休業日・開店前・営業中・閉店後）
+const minutes = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+
+function shopStatus(t) {
+  const day = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const reason = closedReason(day);
+  const min = t.getHours() * 60 + t.getMinutes();
+  const hours = `営業時間 ${OPEN_TIME}〜${CLOSE_TIME}（完全予約制）`;
+  if (!reason && min < minutes(OPEN_TIME))
+    return { open: false, title: "ただいま営業時間外です", detail: `本日は${OPEN_TIME}から営業します（完全予約制）` };
+  if (!reason && min < minutes(CLOSE_TIME))
+    return { open: true, title: "本日は営業しています", detail: hours };
+  const n = new Date(day);
+  for (let i = 0; i < 31; i++) { n.setDate(n.getDate() + 1); if (!closedReason(n)) break; }
+  return {
+    open: false,
+    title: reason ? `本日はお休みです（${reason}）` : "本日の営業は終了しました",
+    detail: `次の営業日は ${n.getMonth() + 1}月${n.getDate()}日（${WD[n.getDay()]}）${OPEN_TIME}からです`
+  };
+}
+
+function showStatus() {
+  const st = shopStatus(nowInJapan());
+  document.getElementById("today").classList.toggle("closed", !st.open);
+  for (const [id, text] of [["today-status", st.title], ["today-hours", st.detail]]) {
+    const el = document.getElementById(id);
+    if (el.textContent !== text) el.textContent = text;
   }
-})();
+}
+showStatus();
+setInterval(showStatus, 30000); // 開いたままでも開店・閉店時刻に切り替える
 
 // カレンダー（今月から2か月先まで表示）
 let view = new Date(today.getFullYear(), today.getMonth(), 1);
